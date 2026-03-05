@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Email Spam Detection using Naive Bayes - ML Mini Project. Classify emails as Spam or Ham using Machine Learning.">
+    <title>Email Spam Detector — Naive Bayes ML Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-glow"></div>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Email Spam Detector</h1>
+                    <p class="subtitle">Powered by Naive Bayes · Machine Learning</p>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="badge-dot"></span>
+                ML Model Active
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Architecture Section -->
+        <section class="architecture-card" id="architecture-section">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+                </svg>
+                Project Architecture
+            </h2>
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <div class="step-icon step-data">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                        </svg>
+                    </div>
+                    <span>Dataset</span>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon step-preprocess">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <span>Preprocessing</span>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon step-feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                    </div>
+                    <span>Feature Extraction</span>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon step-train">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <span>Naive Bayes</span>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon step-predict">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span>Classification</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detector Card -->
+        <section class="detector-card" id="detector-section">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                Spam Detector
+            </h2>
+            <p class="section-desc">Type or paste an email message below and click <strong>Analyze</strong> to classify it.</p>
+
+            <div class="input-group">
+                <div class="textarea-wrapper">
+                    <textarea
+                        id="email-input"
+                        placeholder="e.g. Congratulations! You won a free lottery ticket..."
+                        rows="5"
+                    ></textarea>
+                    <div class="textarea-border"></div>
+                </div>
+
+                <div class="actions-row">
+                    <div class="sample-buttons">
+                        <span class="sample-label">Try samples:</span>
+                        <button class="sample-btn" onclick="loadSample('spam1')" id="sample-spam1">🚫 Spam</button>
+                        <button class="sample-btn" onclick="loadSample('spam2')" id="sample-spam2">🚫 Scam</button>
+                        <button class="sample-btn" onclick="loadSample('ham1')" id="sample-ham1">✅ Normal</button>
+                        <button class="sample-btn" onclick="loadSample('ham2')" id="sample-ham2">✅ Friendly</button>
+                    </div>
+                    <button class="analyze-btn" onclick="analyzeEmail()" id="analyze-button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Analyze Email
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Area -->
+            <div class="result-area" id="result-area" style="display: none;">
+                <div class="result-card" id="result-card">
+                    <div class="result-icon" id="result-icon"></div>
+                    <div class="result-details">
+                        <h3 class="result-label" id="result-label"></h3>
+                        <p class="result-confidence" id="result-confidence"></p>
+                    </div>
+                </div>
+                <div class="probability-bars">
+                    <div class="prob-bar-group">
+                        <div class="prob-label">
+                            <span>✅ Normal (Ham)</span>
+                            <span class="prob-value" id="ham-prob">0%</span>
+                        </div>
+                        <div class="prob-bar-track">
+                            <div class="prob-bar prob-ham" id="ham-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="prob-bar-group">
+                        <div class="prob-label">
+                            <span>🚫 Spam</span>
+                            <span class="prob-value" id="spam-prob">0%</span>
+                        </div>
+                        <div class="prob-bar-track">
+                            <div class="prob-bar prob-spam" id="spam-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Batch Tester -->
+        <section class="batch-card" id="batch-section">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                </svg>
+                Batch Analysis
+            </h2>
+            <p class="section-desc">Test multiple messages at once. Enter one message per line.</p>
+
+            <div class="input-group">
+                <div class="textarea-wrapper">
+                    <textarea
+                        id="batch-input"
+                        placeholder="Enter one email per line...&#10;Win $1000 now!&#10;Hey how are you?&#10;Click here for free prizes!"
+                        rows="5"
+                    ></textarea>
+                    <div class="textarea-border"></div>
+                </div>
+                <div class="actions-row" style="justify-content: flex-end;">
+                    <button class="analyze-btn batch-btn" onclick="batchAnalyze()" id="batch-analyze-button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                            <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                        Analyze All
+                    </button>
+                </div>
+            </div>
+
+            <div class="batch-results" id="batch-results" style="display: none;">
+                <table class="results-table" id="results-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Message</th>
+                            <th>Result</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tech Stack Card -->
+        <section class="tech-card" id="tech-section">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                </svg>
+                Technology Stack
+            </h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #306998, #FFD43B);">Py</div>
+                    <span>Python</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #F7931E, #FF6600);">Sk</div>
+                    <span>Scikit-learn</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #150458, #3E1F8E);">Pd</div>
+                    <span>Pandas</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #4DABCF, #013243);">Np</div>
+                    <span>NumPy</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #0D7963, #26A69A);">Fl</div>
+                    <span>Flask</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #E74C3C, #C0392B);">NB</div>
+                    <span>Naive Bayes</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Email Spam Detection — Machine Learning Mini Project</p>
+        <p class="footer-sub">Built with Naive Bayes Classification · Python · Scikit-learn</p>
+    </footer>
+
+    <script>
+        // ─────────────────────────────────────
+        // Sample messages
+        // ─────────────────────────────────────
+        const samples = {
+            spam1: "Congratulations! You have won a $1000 Walmart gift card. Click here to claim your prize now!",
+            spam2: "URGENT: Your bank account has been compromised. Click this link to verify your identity immediately or your account will be locked.",
+            ham1: "Hey, can we meet tomorrow for the project discussion? I'll bring my laptop.",
+            ham2: "Thanks for helping me with the assignment yesterday! I really appreciate it. See you in class."
+        };
+
+        function loadSample(type) {
+            const textarea = document.getElementById('email-input');
+            textarea.value = samples[type];
+            textarea.focus();
+
+            // Add a subtle pulse animation
+            textarea.classList.add('pulse');
+            setTimeout(() => textarea.classList.remove('pulse'), 400);
+        }
+
+        // ─────────────────────────────────────
+        // Single Email Analysis
+        // ─────────────────────────────────────
+        async function analyzeEmail() {
+            const emailText = document.getElementById('email-input').value.trim();
+            if (!emailText) {
+                shakeElement('email-input');
+                return;
+            }
+
+            const btn = document.getElementById('analyze-button');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span> Analyzing...`;
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: emailText })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+
+                showResult(data);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to analyze. Make sure the server is running.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    Analyze Email`;
+            }
+        }
+
+        function showResult(data) {
+            const resultArea = document.getElementById('result-area');
+            const resultCard = document.getElementById('result-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultLabel = document.getElementById('result-label');
+            const resultConfidence = document.getElementById('result-confidence');
+
+            // Update classes
+            resultCard.className = 'result-card ' + (data.prediction === 'spam' ? 'result-spam' : 'result-ham');
+
+            // Update icon
+            resultIcon.innerHTML = data.prediction === 'spam'
+                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>'
+                : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+
+            // Update text
+            resultLabel.textContent = data.label;
+            resultConfidence.textContent = `Confidence: ${data.confidence}%`;
+
+            // Update probability bars with animation
+            const hamBar = document.getElementById('ham-bar');
+            const spamBar = document.getElementById('spam-bar');
+            const hamProb = document.getElementById('ham-prob');
+            const spamProb = document.getElementById('spam-prob');
+
+            hamProb.textContent = data.ham_probability + '%';
+            spamProb.textContent = data.spam_probability + '%';
+
+            // Animate bars
+            setTimeout(() => {
+                hamBar.style.width = data.ham_probability + '%';
+                spamBar.style.width = data.spam_probability + '%';
+            }, 100);
+
+            // Show with animation
+            resultArea.style.display = 'block';
+            resultArea.classList.add('fade-in');
+            setTimeout(() => resultArea.classList.remove('fade-in'), 500);
+        }
+
+        // ─────────────────────────────────────
+        // Batch Analysis
+        // ─────────────────────────────────────
+        async function batchAnalyze() {
+            const text = document.getElementById('batch-input').value.trim();
+            if (!text) {
+                shakeElement('batch-input');
+                return;
+            }
+
+            const emails = text.split('\n').filter(e => e.trim());
+            if (emails.length === 0) return;
+
+            const btn = document.getElementById('batch-analyze-button');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span> Analyzing ${emails.length} emails...`;
+
+            try {
+                const response = await fetch('/batch-predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ emails })
+                });
+
+                const data = await response.json();
+                showBatchResults(data.results);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to analyze. Make sure the server is running.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                    Analyze All`;
+            }
+        }
+
+        function showBatchResults(results) {
+            const container = document.getElementById('batch-results');
+            const tbody = document.getElementById('results-body');
+            tbody.innerHTML = '';
+
+            results.forEach((r, i) => {
+                const row = document.createElement('tr');
+                row.className = r.prediction === 'spam' ? 'row-spam' : 'row-ham';
+                row.style.animationDelay = `${i * 0.05}s`;
+                row.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td class="msg-cell">${escapeHtml(r.email)}</td>
+                    <td>
+                        <span class="badge ${r.prediction === 'spam' ? 'badge-spam' : 'badge-ham'}">
+                            ${r.prediction === 'spam' ? '🚫 Spam' : '✅ Ham'}
+                        </span>
+                    </td>
+                    <td><strong>${r.confidence}%</strong></td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            container.style.display = 'block';
+            container.classList.add('fade-in');
+            setTimeout(() => container.classList.remove('fade-in'), 500);
+        }
+
+        // ─────────────────────────────────────
+        // Utilities
+        // ─────────────────────────────────────
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.appendChild(document.createTextNode(text));
+            return div.innerHTML;
+        }
+
+        function shakeElement(id) {
+            const el = document.getElementById(id);
+            el.classList.add('shake');
+            setTimeout(() => el.classList.remove('shake'), 500);
+        }
+
+        // Allow Ctrl+Enter to submit
+        document.getElementById('email-input').addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') analyzeEmail();
+        });
+
+        document.getElementById('batch-input').addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') batchAnalyze();
+        });
+    </script>
+</body>
+</html>
